@@ -20,17 +20,21 @@ def plot_outputs(ax, values):
         real.append(w.real)
         imag.append(w.imag)
     ax.plot(real, imag)
-    ax.set_aspect("equal")    
-    ax.text(0,0, '(0,0)', ha='right', va='center')
+    ax.set_aspect("equal")
+    ax.scatter(0,0)
     ax.set(xlabel='Real part of output',
         ylabel='Imaginary part of output',
         title='Where the output reaches 0')    
+
 
 def plot_inputs(ax, heights):
     """Mark the inputs that send the curve through the origin."""
     ax.axvline(.5,0,30)
     for height in heights:
         ax.scatter(.5,height)
+    ax.set(xlabel='Real part of input',
+        ylabel='Imaginary part of input',
+        title='Inputs that give 0')    
 
 
 def plot_estimates(axes, numbers, counts, x, estimates):
@@ -40,7 +44,6 @@ def plot_estimates(axes, numbers, counts, x, estimates):
         draw_estimate(plot[0], x, estimates[plot[1]], plot[1])
         plot[0].set(title = str(plot[1]))
         
-
 
 def draw_estimate(ax, x, y, n):
     """Draw an estimate in its legend color. Supplied with the starter."""
