@@ -42,7 +42,7 @@ def plot_estimates(axes, numbers, counts, x, estimates):
         draw_estimate(plot[0], x, estimates[plot[1]], plot[1])
         plot[0].set(xlabel='Number',
                     ylabel='Number of primes',
-                    title = str(plot[1]))
+                    title = (str(plot[1])+ " zeros"))
         
 
 def draw_estimate(ax, x, y, n):
