@@ -8,8 +8,6 @@ def plot_prime_count(ax, numbers, counts):
     """Draw the running count, with a jump at each prime."""
     ax.step(numbers, counts, where="post", label = 'Prime count')
     ax.margins(0.15)  # Leave room for the names
-    ax.set(xlabel='Number',
-            ylabel='Number of primes')
 
 
 def plot_outputs(ax, values):
@@ -42,7 +40,9 @@ def plot_estimates(axes, numbers, counts, x, estimates):
     for plot in zip(axes, estimates):
         plot_prime_count(plot[0], numbers, counts)
         draw_estimate(plot[0], x, estimates[plot[1]], plot[1])
-        plot[0].set(title = str(plot[1]))
+        plot[0].set(xlabel='Number',
+                    ylabel='Number of primes',
+                    title = str(plot[1]))
         
 
 def draw_estimate(ax, x, y, n):
@@ -67,7 +67,9 @@ def main():
     fig, ax = plt.subplots(figsize=(7, 3), layout="constrained")
     plot_prime_count(ax, numbers, counts)
     ax.set_xticks([1, 2, 3, 5, 7, 11, 13, 17, 19])
-    ax.set(title='How many primes have we passed?') 
+    ax.set(xlabel='Number',
+            ylabel='Number of primes',
+            title='How many primes have we passed?') 
     fig.savefig("prime-steps.png", dpi=160)   
     plt.close(fig)
 
