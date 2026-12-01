@@ -68,8 +68,8 @@ def main():
     plot_prime_count(ax, numbers, counts)
     ax.set_xticks([1, 2, 3, 5, 7, 11, 13, 17, 19])
     ax.set(xlabel='Number',
-            ylabel='Number of primes',
-            title='How many primes have we passed?') 
+            ylabel='Number of primes',) 
+    fig.suptitle('How many primes have we passed?')
     fig.savefig("prime-steps.png", dpi=160)   
     plt.close(fig)
 
